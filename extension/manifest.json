@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Cornlet Auto-Refresh",
+  "version": "1.0.0",
+  "description": "Clicks the refresh button on your cornlet.com listing every 15 minutes.",
+  "permissions": ["alarms", "storage", "scripting", "tabs"],
+  "host_permissions": [
+    "https://cornlet.com/*",
+    "https://*.cornlet.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://cornlet.com/*", "https://*.cornlet.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Cornlet Auto-Refresh",
+    "default_popup": "popup.html"
+  }
+}

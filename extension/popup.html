@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cornlet Auto-Refresh</title>
+    <style>
+      body { font: 13px system-ui, sans-serif; width: 300px; padding: 12px; }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      label { display: block; margin-top: 8px; font-weight: 600; }
+      input[type="text"] { width: 100%; box-sizing: border-box; padding: 4px 6px; font: inherit; }
+      .row { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+      button { padding: 6px 10px; cursor: pointer; }
+      .note { color: #666; font-size: 11px; margin-top: 4px; }
+      #status { margin-top: 8px; color: #0a7d27; min-height: 1em; }
+    </style>
+  </head>
+  <body>
+    <h1>Cornlet Auto-Refresh</h1>
+
+    <div class="row">
+      <label style="margin: 0;"><input type="checkbox" id="enabled" /> Enabled (every 15 min)</label>
+    </div>
+
+    <label for="selector">CSS selector (optional)</label>
+    <input type="text" id="selector" placeholder="button.refresh-listing" />
+    <div class="note">Tried first. Right-click the refresh button on cornlet.com → Inspect to find one.</div>
+
+    <label for="textMatch">Or match button by text</label>
+    <input type="text" id="textMatch" placeholder="refresh" />
+    <div class="note">Case-insensitive substring match on button text.</div>
+
+    <div class="row">
+      <button id="save">Save</button>
+      <button id="runNow">Run now</button>
+    </div>
+
+    <div id="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
